@@ -1,0 +1,31 @@
+:root{color-scheme:light dark;--bg:#0f172a;--card:#ffffff;--ink:#111827;--muted:#5b6472;--line:#d7dde6;--accent:#2563eb;--accent2:#0ea5a4}
+@media (prefers-color-scheme:dark){:root{--card:#182235;--ink:#eef2f7;--muted:#a7b0bf;--line:#334155}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#e8eef7,#f7f9fc 320px);color:var(--ink)}
+@media (prefers-color-scheme:dark){body{background:#0b1220}}
+.top{max-width:1080px;margin:0 auto;padding:28px 18px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:38px;letter-spacing:-.02em}
+.tagline{margin:6px 0 0;color:var(--muted);font-size:17px}
+.price-note{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:650}
+main{max-width:1080px;margin:0 auto;padding:16px 18px 28px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(15,23,42,.05)}
+.card.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+label{display:block;font-weight:650;margin-bottom:7px}
+input,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit}
+input[type=range]{padding:0}
+button,.button{display:inline-block;margin:6px 8px 6px 0;padding:10px 15px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}
+button:hover,.button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.55;cursor:not-allowed}
+.dropzone{border:2px dashed #8aa3c7;border-radius:14px;padding:22px;text-align:center}
+.dropzone.drag{background:rgba(37,99,235,.10);border-color:var(--accent)}
+.hint{color:var(--muted);font-size:14px}
+#statusText{font-weight:600}
+.preset-row{margin-top:9px;color:var(--muted);font-size:14px}
+.preset-row button{margin:4px 4px 0 0;padding:6px 10px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted)}
+footer{max-width:1080px;margin:0 auto;padding:0 18px 26px;color:var(--muted)}
+.narrow ul{margin:8px 0;padding-left:20px}

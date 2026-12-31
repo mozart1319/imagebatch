@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImageBatch — Offline Batch Image Resize and Convert</title>
+<meta name="description" content="Offline batch image resize, convert and compress for JPG, PNG and WebP. No uploads, no account, no ads.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>ImageBatch</h1>
+    <p class="tagline">Batch resize, convert and compress images offline.</p>
+  </div>
+  <div class="price-note">USD 9.99 one-time purchase (Microsoft Store) · No subscription</div>
+</header>
+<main>
+  <section class="card">
+    <div id="dropZone" class="dropzone" tabindex="0">
+      <p><strong>Drop JPG, PNG or WebP images here</strong></p>
+      <p>or choose files. Your images never leaves this device, are never uploaded, and need no account.</p>
+      <label class="button" for="fileInput">Choose images<input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+      <button id="sampleBtn" type="button">Load sample images</button>
+      <button id="clearBtn" type="button">Clear</button>
+    </div>
+    <p class="hint">Only JPG, PNG and WebP your browser can decode are accepted. Unsupported files are skipped.</p>
+    <p id="statusText" role="status">No images added yet.</p>
+  </section>
+  <section class="card grid">
+    <div>
+      <label for="resizeMode">Resize</label>
+      <select id="resizeMode">
+        <option value="original">Original size</option>
+        <option value="percent" selected>Percentage</option>
+        <option value="maxDimension">Max dimension</option>
+        <option value="width">Width only</option>
+        <option value="height">Height only</option>
+      </select>
+      <div class="preset-row">
+        <span>Max-side presets:</span>
+        <button type="button" class="preset-btn" data-max="1920">1920</button>
+        <button type="button" class="preset-btn" data-max="1280">1280</button>
+        <button type="button" class="preset-btn" data-max="800">800</button>
+      </div>
+    </div>
+    <div id="percentGroup">
+      <label for="percentInput">Scale (%)</label>
+      <input id="percentInput" type="number" min="1" max="400" value="50">
+    </div>
+    <div id="maxGroup" hidden>
+      <label for="maxInput">Max dimension (px)</label>
+      <input id="maxInput" type="number" min="1" value="1920">
+    </div>
+    <div id="widthGroup" hidden>
+      <label for="widthInput">Width (px)</label>
+      <input id="widthInput" type="number" min="1" value="800">
+    </div>
+    <div id="heightGroup" hidden>
+      <label for="heightInput">Height (px)</label>
+      <input id="heightInput" type="number" min="1" value="600">
+    </div>
+    <div>
+      <label for="formatSelect">Output format</label>
+      <select id="formatSelect">
+        <option value="same">Same as input</option>
+        <option value="jpeg" selected>JPG</option>
+        <option value="png">PNG</option>
+        <option value="webp">WebP</option>
+      </select>
+    </div>
+    <div>
+      <label for="qualityRange">Quality (JPG/WebP): <output id="qualityValue">82</output></label>
+      <input id="qualityRange" type="range" min="10" max="100" value="82">
+    </div>
+    <div>
+      <label for="prefixInput">Rename prefix</label>
+      <input id="prefixInput" type="text" value="imagebatch-" placeholder="Leave empty to keep file names">
+      <p class="hint">With a prefix, files are named prefix + 001, 002, ... Duplicate names are avoided automatically.</p>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Preview before processing</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Original</th><th>Original size</th><th>New dimensions</th><th>Output name</th><th>Estimated size</th><th></th></tr></thead>
+        <tbody id="previewBody"><tr><td colspan="7">No images yet.</td></tr></tbody>
+      </table>
+    </div>
+    <button id="processBtn" type="button" class="primary">Process and download</button>
+    <p class="hint">Files are processed one by one in order and downloaded to this device. Transparent PNG/WebP converted to JPG uses a white background.</p>
+  </section>
+  <section class="card">
+    <h2>Results</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Output</th><th>Dimensions</th><th>File size</th><th>Reopened check</th></tr></thead>
+        <tbody id="resultsBody"><tr><td colspan="5">Nothing processed yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card narrow">
+    <h2>Scope and privacy</h2>
+    <ul>
+      <li>Offline batch processing in your browser. No account, no uploads, no ads, no subscription.</li>
+      <li>Re-encoding through Canvas strips EXIF/GPS metadata from JPG/PNG/WebP outputs.</li>
+      <li>No HEIC/HEIF/RAW input.</li>
+      <li>No AI background removal or upscaling.</li>
+      <li>No watermark or logo. No duplicate detection. No crop editor.</li>
+      <li>No cloud sync, no folder watching.</li>
+    </ul>
+    <p>Planned Microsoft Store price: USD 9.99 one-time purchase. This web build collects no payment.</p>
+  </section>
+</main>
+<footer><p>ImageBatch by MoZa · Works offline after first load</p></footer>
+<script src="./app.js"></script>
+</body>
+</html>
